@@ -38,39 +38,6 @@ Applications only need to call one endpoint: `POST /v1/chat`.
 
 ---
 
-## 🚀 Quick Start
-
-Run the dashboard locally with realistic sample data.
-
-**Prerequisites:** Node.js `18+` (tested with Node `24`) and npm `9+`
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open **http://localhost:3000** and sign in with the pre-filled demo account:
-
-| Email | Password |
-| --- | --- |
-| `akshat@aigateway.local` | `admin123` |
-
-Use the Sun/Moon button in the header to switch between **Dark Obsidian** and **Light** mode. Dashboard queries refresh every **30 seconds**.
-
-<details>
-<summary><b>Production build</b></summary>
-
-```bash
-cd frontend
-npm run build
-npm run preview
-```
-
-</details>
-
----
-
 ## 🏗 Architecture
 
 ```mermaid
