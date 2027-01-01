@@ -1,0 +1,322 @@
+{
+  "version": "1.0.0",
+  "endpoints": {
+    "POST /v1/chat": {
+      "auth": "Authorization: Bearer agw_live_9f4k...",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Redis TTL kya hota hai aur expire kaise set karte hain?"
+          }
+        ],
+        "tier": "auto",
+        "cache": true,
+        "temperature": 0.2,
+        "maxTokens": 512
+      },
+      "responses": {
+        "200_miss": {
+          "id": "550e8400-e29b-41d4-a716-446655440001",
+          "content": "Redis TTL (Time To Live) kisi key ki validity duration define karta hai...",
+          "model": "gpt-4o-mini",
+          "provider": "Provider A (OpenAI)",
+          "tier": "cheap",
+          "routeReason": "default_short_prompt",
+          "cache": "miss",
+          "similarity": null,
+          "semanticCacheId": null,
+          "usage": {
+            "inputTokens": 24,
+            "outputTokens": 92
+          },
+          "costUsd": 0.000059,
+          "savedUsd": 0,
+          "latencyMs": 412,
+          "fallbackUsed": false
+        },
+        "200_exact_hit": {
+          "id": "550e8400-e29b-41d4-a716-446655440002",
+          "content": "Redis TTL (Time To Live) kisi key ki validity duration define karta hai...",
+          "model": "gpt-4o-mini",
+          "provider": "Provider A (OpenAI)",
+          "tier": "cheap",
+          "routeReason": "default_short_prompt",
+          "cache": "exact",
+          "similarity": 1,
+          "semanticCacheId": null,
+          "usage": {
+            "inputTokens": 24,
+            "outputTokens": 92
+          },
+          "costUsd": 0,
+          "savedUsd": 0.000059,
+          "latencyMs": 9,
+          "fallbackUsed": false
+        },
+        "200_semantic_hit": {
+          "id": "550e8400-e29b-41d4-a716-446655440003",
+          "content": "Redis TTL (Time To Live) kisi key ki validity duration define karta hai...",
+          "model": "gpt-4o-mini",
+          "provider": "Provider A (OpenAI)",
+          "tier": "cheap",
+          "routeReason": "default_short_prompt",
+          "cache": "semantic",
+          "similarity": 0.974,
+          "semanticCacheId": "sc_9a81f2c0",
+          "usage": {
+            "inputTokens": 24,
+            "outputTokens": 92
+          },
+          "costUsd": 0.000001,
+          "savedUsd": 0.000058,
+          "latencyMs": 54,
+          "fallbackUsed": false
+        },
+        "400_bad_request": {
+          "error": "messages must contain at least one message",
+          "code": "VALIDATION_ERROR"
+        },
+        "401_unauthorized": {
+          "error": "Invalid or disabled gateway API key",
+          "code": "UNAUTHORIZED"
+        },
+        "429_rate_limited": {
+          "error": "Rate limit exceeded (120 requests/min)",
+          "code": "RATE_LIMIT_EXCEEDED"
+        },
+        "503_providers_unavailable": {
+          "error": "All configured LLM providers failed or circuit breaker is open",
+          "code": "UPSTREAM_UNAVAILABLE"
+        }
+      }
+    },
+    "POST /v1/feedback": {
+      "auth": "Authorization: Bearer agw_live_9f4k...",
+      "request": {
+        "requestId": "550e8400-e29b-41d4-a716-446655440003",
+        "feedback": -1
+      },
+      "response": {
+        "requestId": "550e8400-e29b-41d4-a716-446655440003",
+        "feedback": -1,
+        "deletedSemanticCacheId": "sc_9a81f2c0"
+      }
+    },
+    "POST /admin/login": {
+      "auth": "None",
+      "request": {
+        "email": "akshat@aigateway.local",
+        "password": "change-me-admin-password"
+      },
+      "response": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "user": {
+          "id": "admin_01",
+          "email": "akshat@aigateway.local",
+          "name": "Akshat Srivastava",
+          "role": "admin"
+        }
+      }
+    },
+    "GET /admin/stats/summary?days=7": {
+      "auth": "Authorization: Bearer <admin-jwt>",
+      "response": {
+        "totalRequests": 14820,
+        "totalCostUsd": 18.42,
+        "totalSavedUsd": 26.85,
+        "hitRate": 0.438,
+        "exactHitRate": 0.291,
+        "semanticHitRate": 0.147,
+        "p50LatencyMs": 215,
+        "p95LatencyMs": 840,
+        "errorRate": 0.008,
+        "fallbackCount": 42,
+        "positiveFeedbackCount": 318,
+        "negativeFeedbackCount": 14,
+        "periodDays": 7,
+        "deltas": {
+          "requestsPct": 18.4,
+          "costPct": -11.2,
+          "savingsPct": 24.6,
+          "hitRatePts": 4.3,
+          "p95LatencyPct": -16.5
+        }
+      }
+    },
+    "GET /admin/stats/timeseries?days=7": {
+      "auth": "Authorization: Bearer <admin-jwt>",
+      "response": [
+        {
+          "date": "2026-12-31",
+          "requests": 2140,
+          "costUsd": 2.61,
+          "savedUsd": 3.84,
+          "exactHits": 620,
+          "semanticHits": 315,
+          "misses": 1205,
+          "avgLatencyMs": 232,
+          "p95LatencyMs": 815,
+          "errors": 14
+        }
+      ]
+    },
+    "GET /admin/requests?page=1&pageSize=10&cacheStatus=all&tier=all&provider=all&status=all": {
+      "auth": "Authorization: Bearer <admin-jwt>",
+      "response": {
+        "data": [
+          {
+            "id": "550e8400-e29b-41d4-a716-446655440001",
+            "apiKeyId": "key_01h9x8a1",
+            "apiKeyName": "Support Chatbot (Prod)",
+            "model": "gpt-4o-mini",
+            "provider": "Provider A (OpenAI)",
+            "tier": "cheap",
+            "routeReason": "default_short_prompt",
+            "cacheStatus": "miss",
+            "similarity": null,
+            "semanticCacheId": null,
+            "inputTokens": 24,
+            "outputTokens": 92,
+            "costUsd": 0.000059,
+            "savedUsd": 0,
+            "latencyMs": 412,
+            "fallbackUsed": false,
+            "errorCode": null,
+            "feedback": null,
+            "createdAt": "2027-01-01T07:00:00.000Z"
+          }
+        ],
+        "total": 1,
+        "page": 1,
+        "pageSize": 10,
+        "totalPages": 1
+      }
+    },
+    "GET /admin/cache?search=&mode=all": {
+      "auth": "Authorization: Bearer <admin-jwt>",
+      "response": [
+        {
+          "id": "sc_9a81f2c0",
+          "scopeHash": "tenant_prod:cheap:sys_v2:t0.2",
+          "question": "Redis TTL kya hota hai aur expire kaise set karte hain?",
+          "answer": "Redis TTL (Time To Live) kisi key ki validity duration define karta hai...",
+          "tier": "cheap",
+          "similarity": 0.974,
+          "hitCount": 28,
+          "mode": "active",
+          "expiresAt": "2027-01-02T07:00:00.000Z",
+          "createdAt": "2027-01-01T01:00:00.000Z"
+        }
+      ]
+    },
+    "DELETE /admin/cache/:id": {
+      "auth": "Authorization: Bearer <admin-jwt>",
+      "response_status": 204
+    },
+    "GET /admin/models": {
+      "auth": "Authorization: Bearer <admin-jwt>",
+      "response": [
+        {
+          "model": "gpt-4o-mini",
+          "provider": "Provider A (OpenAI)",
+          "tier": "cheap",
+          "inputPerMillion": 0.15,
+          "outputPerMillion": 0.6,
+          "requests": 10940,
+          "inputTokens": 3420000,
+          "outputTokens": 2150000,
+          "costUsd": 1.803,
+          "avgLatencyMs": 285,
+          "p95LatencyMs": 620,
+          "fallbackCount": 18
+        }
+      ]
+    },
+    "GET /health": {
+      "auth": "None",
+      "response": {
+        "status": "healthy",
+        "postgres": "healthy",
+        "redis": "healthy",
+        "uptimeSeconds": 3600,
+        "version": "1.0.0",
+        "checkedAt": "2027-01-01T07:00:00.000Z",
+        "providers": [
+          {
+            "name": "Provider A (OpenAI)",
+            "status": "healthy",
+            "circuitState": "closed",
+            "failuresInWindow": 0,
+            "avgLatencyMs": 390,
+            "errorRate": 0.004,
+            "lastCheckedAt": "2027-01-01T07:00:00.000Z",
+            "cooldownSecondsRemaining": 0
+          },
+          {
+            "name": "Provider B (Anthropic)",
+            "status": "healthy",
+            "circuitState": "closed",
+            "failuresInWindow": 0,
+            "avgLatencyMs": 540,
+            "errorRate": 0.008,
+            "lastCheckedAt": "2027-01-01T07:00:00.000Z",
+            "cooldownSecondsRemaining": 0
+          }
+        ]
+      }
+    },
+    "GET /admin/keys": {
+      "auth": "Authorization: Bearer <admin-jwt>",
+      "response": [
+        {
+          "id": "key_01h9x8a1",
+          "name": "Support Chatbot (Prod)",
+          "keyPrefix": "agw_live_9f4k...2b1e",
+          "rateLimitPerMin": 120,
+          "active": true,
+          "requestsToday": 4218,
+          "lastUsedAt": "2027-01-01T06:59:00.000Z",
+          "createdAt": "2026-12-22T07:00:00.000Z"
+        }
+      ]
+    },
+    "POST /admin/keys": {
+      "auth": "Authorization: Bearer <admin-jwt>",
+      "request": {
+        "name": "Mobile App (Production)",
+        "rateLimitPerMin": 120
+      },
+      "response": {
+        "item": {
+          "id": "key_01h9x8e5",
+          "name": "Mobile App (Production)",
+          "keyPrefix": "agw_live_ab12...9z8y",
+          "rateLimitPerMin": 120,
+          "active": true,
+          "requestsToday": 0,
+          "lastUsedAt": null,
+          "createdAt": "2027-01-01T07:00:00.000Z"
+        },
+        "plainTextKey": "agw_live_ab12cdef3456ghij7890klmn9z8y"
+      }
+    },
+    "PATCH /admin/keys/:id": {
+      "auth": "Authorization: Bearer <admin-jwt>",
+      "request": {
+        "active": false,
+        "rateLimitPerMin": 300
+      },
+      "response": {
+        "id": "key_01h9x8e5",
+        "name": "Mobile App (Production)",
+        "keyPrefix": "agw_live_ab12...9z8y",
+        "rateLimitPerMin": 300,
+        "active": false,
+        "requestsToday": 0,
+        "lastUsedAt": null,
+        "createdAt": "2027-01-01T07:00:00.000Z"
+      }
+    }
+  }
+}
