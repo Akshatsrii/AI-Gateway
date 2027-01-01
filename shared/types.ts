@@ -209,6 +209,8 @@ export interface RequestLog {
   cacheStatus: CacheStatus;
   similarity: number | null;
   semanticCacheId: string | null;
+  shadowMatchId?: string | null;
+  shadowSimilarity?: number | null;
   inputTokens: number;
   outputTokens: number;
   costUsd: number;
