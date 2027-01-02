@@ -56,6 +56,9 @@ CREATE TABLE IF NOT EXISTS request_logs (
   cache_status TEXT NOT NULL CHECK (cache_status IN ('exact', 'semantic', 'miss', 'bypass')),
   similarity REAL,
   semantic_cache_id UUID REFERENCES semantic_cache(id) ON DELETE SET NULL,
+  -- Shadow mode review fields (records what would have matched without serving it)
+  shadow_match_id UUID REFERENCES semantic_cache(id) ON DELETE SET NULL,
+  shadow_similarity REAL,
   input_tokens INT NOT NULL DEFAULT 0 CHECK (input_tokens >= 0),
   output_tokens INT NOT NULL DEFAULT 0 CHECK (output_tokens >= 0),
   cost_usd NUMERIC(12, 8) NOT NULL DEFAULT 0 CHECK (cost_usd >= 0),
@@ -76,3 +79,7 @@ CREATE INDEX IF NOT EXISTS idx_request_logs_api_key_created_at
 CREATE INDEX IF NOT EXISTS idx_request_logs_semantic_cache_id
   ON request_logs (semantic_cache_id)
   WHERE semantic_cache_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_request_logs_shadow_match_id
+  ON request_logs (shadow_match_id)
+  WHERE shadow_match_id IS NOT NULL;
